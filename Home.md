@@ -1,1 +1,7 @@
-Welcome to the logging-log4j2 wiki!
+目前，我司Data团队线上问题的报警主要用的是Slack。但Slack消息的及时发现性不强，导致线上问题解决速度严重拖慢。因此最近希望将Data团队这边的报警整理一下。
+
+目前初步的方案是设计一个主动式监控服务，主动查询Data团队的各个服务(暂称为Keeper)，如Spark、Kylin、GraphQL等，这里Keeper负责监活。另外，对于代码内部的其他报警级别，由代码内部直接发送log信息到AWS SQS。Keeper中不断读取SQS中的消息，在收到符合条件的日志消息后，使用DevOps团队提供的接口，发出报警。
+
+关于代码内部主动发送消息到SQS这一部分，目前使用的底层日志框架各不相同，现希望统一上层使用slf4j接口，底层使用log4j2日志框架来完成。log4j2的可扩展性很高，目前需要实现一个发送日志文件到SQS的Appender。
+
+这里的Wiki主要用来记录log4j2的学习笔记。
