@@ -1,3 +1,4 @@
+```XML
 #
 # Licensed to the Apache Software Foundation (ASF) under one or more
 # contributor license agreements.  See the NOTICE file distributed with
@@ -62,4 +63,5 @@ log4j.logger.parquet=ERROR
 
 # SPARK-9183: Settings to avoid annoying messages when looking up nonexistent UDFs in SparkSQL with Hive support
 log4j.logger.org.apache.hadoop.hive.metastore.RetryingHMSHandler=FATAL
+```
 log4j.logger.org.apache.hadoop.hive.ql.exec.FunctionRegistry=ERROR
